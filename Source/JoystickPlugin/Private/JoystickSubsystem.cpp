@@ -920,7 +920,7 @@ bool UJoystickSubsystem::AddDevice(FDeviceInfoSDL& Device)
 	FJoystickLogManager::Get()->LogDebug(TEXT("\tRumble Support:"));
 	FJoystickLogManager::Get()->LogDebug(TEXT("\t\tStandard Rumble: %s"), Device.Rumble.StandardRumble ? TEXT("true") : TEXT("false"));
 	FJoystickLogManager::Get()->LogDebug(TEXT("\t\tTrigger Rumble: %s"), Device.Rumble.TriggerRumble ? TEXT("true") : TEXT("false"));
-	FJoystickLogManager::Get()->LogDebug(TEXT("\tType: %d"), Device.Type);
+	FJoystickLogManager::Get()->LogDebug(TEXT("\tType: %d"), static_cast<int32>(Device.Type)); // Fix Unreal 5.9.0
 	FJoystickLogManager::Get()->LogDebug(TEXT("\tPower Level: %d"), Device.Power.Level);
 	FJoystickLogManager::Get()->LogDebug(TEXT("\tNumber of Axes: %d"), SDL_GetNumJoystickAxes(Device.SDLJoystick));
 	FJoystickLogManager::Get()->LogDebug(TEXT("\tNumber of Balls: %d"), SDL_GetNumJoystickBalls(Device.SDLJoystick));
